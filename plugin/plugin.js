@@ -7,7 +7,7 @@ const	auths = require('../../libs/auths.js'),
 var	miaou,
 	nextFireworkId = Date.now();
 
-exports.init = function(_miaou, pluginpath){
+exports.init = function(_miaou){
 	miaou = _miaou;
 }
 
@@ -16,7 +16,7 @@ var launch = exports.launch = function(roomId, user, args, isServerAdmin){
 		modifiers = match[1],
 		text = match[2].trim(),
 		global = /\bg/i.test(modifiers),
-		flash = /\fg/i.test(modifiers);
+		flash = /\bf/i.test(modifiers);
 	if (global && !isServerAdmin) {
 		throw "Only a server admin can send global fireworks";
 	}
@@ -67,7 +67,7 @@ exports.registerCommands = function(cb){
 		help: "start some fireworks"
 	});
 	cb({
-		name: 'replay_fireworks',
+		name: 'fireworks_replay',
 		fun: onReplay,
 		help: "replay last fireworks"
 	});
